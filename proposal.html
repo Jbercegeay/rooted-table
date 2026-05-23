@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Subscription Proposal — The Rooted Table Café</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FAF6EF;
+    --brown: #3D2B1F;
+    --warm: #7C4A2D;
+    --tan: #C4956A;
+    --olive: #6B7C5C;
+    --light: #EDE4D5;
+    --accent: #A0522D;
+  }
+
+  body {
+    background: #1a1008;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    user-select: none;
+  }
+
+  /* ── DECK WRAPPER ─────────────────────────────────── */
+  .deck {
+    width: min(960px, 95vw);
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 30px 80px rgba(0,0,0,.6);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .4s ease;
+  }
+  .slide.active { opacity: 1; pointer-events: all; }
+
+  /* ── SHARED ELEMENTS ──────────────────────────────── */
+  .eyebrow {
+    font-size: .6em;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--tan);
+    margin-bottom: .5em;
+  }
+  .slide-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4em;
+    color: var(--brown);
+    line-height: 1.15;
+  }
+  .slide-sub {
+    font-size: .85em;
+    color: #7a6a5a;
+    line-height: 1.6;
+    margin-top: .6em;
+  }
+  .rule {
+    width: 48px; height: 3px;
+    background: var(--tan);
+    margin: .9em 0;
+    border-radius: 2px;
+  }
+
+  /* ── SLIDE 1 — COVER ──────────────────────────────── */
+  #s1 {
+    background: var(--brown);
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 8% 9%;
+  }
+  #s1::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1' fill='%23C4956A' opacity='.15'/%3E%3C/svg%3E") repeat;
+  }
+  #s1 .badge {
+    font-size: .58em;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--tan);
+    font-weight: 600;
+    margin-bottom: 1em;
+    position: relative;
+  }
+  #s1 .hero {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.2em;
+    color: var(--cream);
+    line-height: 1.1;
+    position: relative;
+    margin-bottom: .4em;
+  }
+  #s1 .tagline {
+    font-size: .85em;
+    color: #C4956A;
+    margin-bottom: 2em;
+    position: relative;
+  }
+  #s1 .byline {
+    font-size: .65em;
+    color: #9a8a7a;
+    position: relative;
+    letter-spacing: .08em;
+  }
+  #s1 .leaf {
+    position: absolute;
+    top: 8%;
+    right: 10%;
+    font-size: 8em;
+    opacity: .06;
+  }
+
+  /* ── SLIDE 2 — OPPORTUNITY ────────────────────────── */
+  #s2 { padding: 6% 8%; }
+  .stats-row {
+    display: flex;
+    gap: 5%;
+    margin-top: 1.4em;
+  }
+  .stat-box {
+    flex: 1;
+    background: var(--brown);
+    border-radius: 8px;
+    padding: 1.1em 1em;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2em;
+    color: var(--tan);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: .65em;
+    color: #c0b0a0;
+    margin-top: .4em;
+    line-height: 1.4;
+  }
+  .opp-body {
+    margin-top: 1.2em;
+    font-size: .8em;
+    color: #5a4a3a;
+    line-height: 1.65;
+    border-left: 3px solid var(--tan);
+    padding-left: 1em;
+    font-style: italic;
+  }
+
+  /* ── SLIDE 3 — OPTIONS GRID ───────────────────────── */
+  #s3 { padding: 5.5% 7%; }
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3% 4%;
+    margin-top: 1.2em;
+  }
+  .opt-card {
+    background: var(--light);
+    border-radius: 8px;
+    padding: 1em 1.1em;
+    display: flex;
+    flex-direction: column;
+    gap: .3em;
+  }
+  .opt-letter {
+    width: 2em; height: 2em;
+    background: var(--brown);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1em;
+    font-weight: 700;
+    color: var(--tan);
+    margin-bottom: .3em;
+  }
+  .opt-name { font-size: .82em; font-weight: 600; color: var(--brown); }
+  .opt-desc { font-size: .68em; color: #6a5a4a; line-height: 1.4; }
+  .opt-cost { font-size: .65em; font-weight: 600; color: var(--warm); margin-top: .2em; }
+
+  /* ── SLIDES 4-7 — OPTION DETAIL ───────────────────── */
+  .detail-slide { padding: 5% 7%; display: flex; flex-direction: column; }
+  .detail-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 5%;
+    margin-bottom: 1.2em;
+  }
+  .big-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 5em;
+    line-height: 1;
+    color: var(--light);
+    border: 3px solid var(--light);
+    border-radius: 8px;
+    width: 1.5em;
+    height: 1.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .detail-intro { flex: 1; }
+  .detail-intro .option-label {
+    font-size: .6em;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--tan);
+    font-weight: 600;
+  }
+  .detail-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9em;
+    color: var(--brown);
+    line-height: 1.1;
+    margin: .2em 0 .3em;
+  }
+  .detail-intro p { font-size: .75em; color: #6a5a4a; line-height: 1.5; }
+  .meta-row {
+    display: flex;
+    gap: 6%;
+    margin-bottom: 1em;
+    font-size: .7em;
+  }
+  .meta-item { }
+  .meta-item .meta-label {
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-size: .8em;
+    color: #9a8a7a;
+    font-weight: 600;
+  }
+  .meta-item .meta-val { font-weight: 700; color: var(--brown); margin-top: .15em; }
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+    flex: 1;
+  }
+  .pros, .cons {
+    background: var(--light);
+    border-radius: 8px;
+    padding: .9em 1em;
+  }
+  .pros { border-top: 3px solid var(--olive); }
+  .cons { border-top: 3px solid #b55a3a; }
+  .pc-label {
+    font-size: .6em;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: .5em;
+  }
+  .pros .pc-label { color: var(--olive); }
+  .cons .pc-label { color: #b55a3a; }
+  .pc-item {
+    font-size: .7em;
+    color: #4a3a2a;
+    padding: .22em 0;
+    border-bottom: 1px solid #ddd3c8;
+    line-height: 1.35;
+  }
+  .pc-item:last-child { border-bottom: none; }
+  .detail-footer {
+    margin-top: .8em;
+    font-size: .72em;
+    color: var(--warm);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  /* ── SLIDE 8 — RECOMMENDATION ─────────────────────── */
+  #s8 { padding: 6% 8%; }
+  #s8 .slide-title { font-size: 2.6em; }
+  .phases {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+    margin-top: 1.2em;
+  }
+  .phase {
+    background: var(--brown);
+    border-radius: 8px;
+    padding: 1.1em 1.2em;
+    color: var(--cream);
+  }
+  .phase-label {
+    font-size: .6em;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--tan);
+    font-weight: 600;
+    margin-bottom: .4em;
+  }
+  .phase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15em;
+    color: var(--cream);
+    margin-bottom: .5em;
+  }
+  .phase-body { font-size: .72em; color: #c0b0a0; line-height: 1.6; }
+
+  /* ── SLIDE 9 — NEXT STEPS ─────────────────────────── */
+  #s9 { padding: 5.5% 8%; }
+  .steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3% 5%;
+    margin-top: 1.2em;
+    flex: 1;
+  }
+  .step {
+    display: flex;
+    gap: .8em;
+    align-items: flex-start;
+  }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2em;
+    color: var(--tan);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 1.2em;
+  }
+  .step-content {}
+  .step-title { font-size: .82em; font-weight: 600; color: var(--brown); margin-bottom: .2em; }
+  .step-desc { font-size: .7em; color: #6a5a4a; line-height: 1.5; }
+  .closing-quote {
+    margin-top: 1.5em;
+    font-size: .72em;
+    color: var(--tan);
+    font-style: italic;
+    border-top: 1px solid var(--light);
+    padding-top: .8em;
+  }
+
+  /* ── CONTROLS ─────────────────────────────────────── */
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 18px;
+  }
+  .btn {
+    background: rgba(255,255,255,.1);
+    border: 1px solid rgba(255,255,255,.2);
+    color: #e0d0c0;
+    font-size: .85em;
+    padding: .5em 1.3em;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background .2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .btn:hover { background: rgba(255,255,255,.2); }
+  .btn:disabled { opacity: .3; cursor: default; }
+  .counter {
+    font-size: .8em;
+    color: #9a8a78;
+    min-width: 70px;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+  }
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.2);
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+  }
+  .dot.active { background: var(--tan); transform: scale(1.3); }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- SLIDE 1 — COVER -->
+  <div class="slide active" id="s1">
+    <div class="leaf">☕</div>
+    <div class="badge">Coffee Subscription Proposal</div>
+    <div class="hero">From Our Table<br>To Yours</div>
+    <div class="tagline">A subscription service for The Rooted Table Café — Fort Payne, Alabama</div>
+    <div class="byline">Prepared by Johnny Bercegeay &nbsp;·&nbsp; 2026</div>
+  </div>
+
+  <!-- SLIDE 2 — OPPORTUNITY -->
+  <div class="slide" id="s2">
+    <div class="eyebrow">The Opportunity</div>
+    <div class="slide-title">Your coffee already has fans.<br>Now let them subscribe.</div>
+    <div class="rule"></div>
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num">11K</div>
+        <div class="stat-label">Facebook followers<br>already love the brand</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Handcrafted roasts<br>ready to ship</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" style="font-size:1.5em;">Made to<br>Order</div>
+        <div class="stat-label">Every bag roasted fresh —<br>perfect for subscriptions</div>
+      </div>
+    </div>
+    <div class="opp-body">
+      Subscriptions create predictable recurring revenue — customers who love your coffee get it automatically delivered, and the business grows beyond the four walls of the café.
+    </div>
+  </div>
+
+  <!-- SLIDE 3 — OPTIONS OVERVIEW -->
+  <div class="slide" id="s3">
+    <div class="eyebrow">Your Options</div>
+    <div class="slide-title">Four paths to a coffee subscription</div>
+    <div class="rule"></div>
+    <div class="options-grid">
+      <div class="opt-card">
+        <div class="opt-letter">A</div>
+        <div class="opt-name">Wix App Add-On</div>
+        <div class="opt-desc">Add a subscription plugin to your existing Wix site</div>
+        <div class="opt-cost">~$30–50/mo</div>
+      </div>
+      <div class="opt-card">
+        <div class="opt-letter">B</div>
+        <div class="opt-name">Standalone Page</div>
+        <div class="opt-desc">Custom page + Stripe, linked from your Wix site</div>
+        <div class="opt-cost">~$0/mo hosting</div>
+      </div>
+      <div class="opt-card">
+        <div class="opt-letter">C</div>
+        <div class="opt-name">Shopify Migration</div>
+        <div class="opt-desc">Move store to Shopify with built-in subscription tools</div>
+        <div class="opt-cost">~$50–80/mo</div>
+      </div>
+      <div class="opt-card">
+        <div class="opt-letter">D</div>
+        <div class="opt-name">Full Custom Build</div>
+        <div class="opt-desc">Complete new website built and hosted by Johnny</div>
+        <div class="opt-cost">Monthly retainer</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4 — OPTION A -->
+  <div class="slide detail-slide" id="s4">
+    <div class="detail-header">
+      <div class="big-letter">A</div>
+      <div class="detail-intro">
+        <div class="option-label">Option A</div>
+        <h2>Wix App<br>Add-On</h2>
+        <p>Install a subscription plugin on top of your existing Wix store.</p>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-item">
+        <div class="meta-label">Cost</div>
+        <div class="meta-val">~$30–50/month + transaction %</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Time to Launch</div>
+        <div class="meta-val">1–2 weeks</div>
+      </div>
+    </div>
+    <div class="pros-cons">
+      <div class="pros">
+        <div class="pc-label">✓ What Works</div>
+        <div class="pc-item">No disruption — keep your existing site</div>
+        <div class="pc-item">Fastest path to launch</div>
+        <div class="pc-item">Jennifer manages everything in Wix</div>
+      </div>
+      <div class="cons">
+        <div class="pc-label">✗ Watch-Outs</div>
+        <div class="pc-item">Wix apps are limited in customization</div>
+        <div class="pc-item">Subscription UX can feel generic / off-brand</div>
+        <div class="pc-item">Ongoing app cost regardless of sales volume</div>
+        <div class="pc-item">Dependent on Wix's platform decisions</div>
+      </div>
+    </div>
+    <div class="detail-footer">Best if Jennifer wants to move fast with minimal change.</div>
+  </div>
+
+  <!-- SLIDE 5 — OPTION B -->
+  <div class="slide detail-slide" id="s5">
+    <div class="detail-header">
+      <div class="big-letter">B</div>
+      <div class="detail-intro">
+        <div class="option-label">Option B</div>
+        <h2>Standalone<br>Subscription Page</h2>
+        <p>A custom-built page (like our demo) hosted separately, linked from Wix.</p>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-item">
+        <div class="meta-label">Cost</div>
+        <div class="meta-val">One-time build fee + ~$0–10/mo hosting</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Time to Launch</div>
+        <div class="meta-val">1–2 weeks</div>
+      </div>
+    </div>
+    <div class="pros-cons">
+      <div class="pros">
+        <div class="pc-label">✓ What Works</div>
+        <div class="pc-item">Full brand control — looks exactly like the demo</div>
+        <div class="pc-item">Stripe handles payments (low 2.9% + 30¢)</div>
+        <div class="pc-item">No ongoing platform fees</div>
+        <div class="pc-item">Wix stays untouched — zero risk</div>
+      </div>
+      <div class="cons">
+        <div class="pc-label">✗ Watch-Outs</div>
+        <div class="pc-item">Two systems to maintain (Wix + custom page)</div>
+        <div class="pc-item">Johnny needs to manage hosting</div>
+        <div class="pc-item">Slightly more technical to update</div>
+      </div>
+    </div>
+    <div class="detail-footer">Best value option. Cleanest customer experience with lowest cost.</div>
+  </div>
+
+  <!-- SLIDE 6 — OPTION C -->
+  <div class="slide detail-slide" id="s6">
+    <div class="detail-header">
+      <div class="big-letter">C</div>
+      <div class="detail-intro">
+        <div class="option-label">Option C</div>
+        <h2>Shopify<br>Migration</h2>
+        <p>Move the online store to Shopify, with a subscription app built in.</p>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-item">
+        <div class="meta-label">Cost</div>
+        <div class="meta-val">~$39–79/mo Shopify + ~$10–19/mo Recharge</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Time to Launch</div>
+        <div class="meta-val">2–4 weeks</div>
+      </div>
+    </div>
+    <div class="pros-cons">
+      <div class="pros">
+        <div class="pc-label">✓ What Works</div>
+        <div class="pc-item">Industry standard for product subscriptions</div>
+        <div class="pc-item">Recharge / Bold apps are purpose-built</div>
+        <div class="pc-item">Easy for Jennifer to manage orders</div>
+        <div class="pc-item">Scales well if volume grows</div>
+      </div>
+      <div class="cons">
+        <div class="pc-label">✗ Watch-Outs</div>
+        <div class="pc-item">Monthly cost even before selling a single bag</div>
+        <div class="pc-item">Loses current Wix design and content</div>
+        <div class="pc-item">Migration effort for existing store products</div>
+        <div class="pc-item">Shopify's transaction fees on top of Stripe</div>
+      </div>
+    </div>
+    <div class="detail-footer">Good if the store becomes the main revenue driver.</div>
+  </div>
+
+  <!-- SLIDE 7 — OPTION D -->
+  <div class="slide detail-slide" id="s7">
+    <div class="detail-header">
+      <div class="big-letter">D</div>
+      <div class="detail-intro">
+        <div class="option-label">Option D</div>
+        <h2>Full Custom<br>Website Build</h2>
+        <p>Johnny builds and hosts the entire site — subscriptions, store, and all.</p>
+      </div>
+    </div>
+    <div class="meta-row">
+      <div class="meta-item">
+        <div class="meta-label">Cost</div>
+        <div class="meta-val">Setup fee + monthly maintenance retainer</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Time to Launch</div>
+        <div class="meta-val">3–6 weeks for full build</div>
+      </div>
+    </div>
+    <div class="pros-cons">
+      <div class="pros">
+        <div class="pc-label">✓ What Works</div>
+        <div class="pc-item">Complete brand control — nothing off-the-shelf</div>
+        <div class="pc-item">One unified website, no Wix limitations</div>
+        <div class="pc-item">Subscription + store + café info all together</div>
+        <div class="pc-item">Johnny owns the relationship (recurring income)</div>
+      </div>
+      <div class="cons">
+        <div class="pc-label">✗ Watch-Outs</div>
+        <div class="pc-item">Longest path to launch</div>
+        <div class="pc-item">Jennifer depends on Johnny for updates</div>
+        <div class="pc-item">Higher upfront cost</div>
+      </div>
+    </div>
+    <div class="detail-footer">The long-game option. Best brand result + ongoing partnership.</div>
+  </div>
+
+  <!-- SLIDE 8 — RECOMMENDATION -->
+  <div class="slide" id="s8">
+    <div class="eyebrow">The Recommendation</div>
+    <div class="slide-title">Start with Option B.<br>Grow into Option D.</div>
+    <div class="rule"></div>
+    <div class="phases">
+      <div class="phase">
+        <div class="phase-label">Phase 1 — Launch Fast</div>
+        <div class="phase-title">Option B gets you live in 1–2 weeks.</div>
+        <div class="phase-body">The demo is already built. Jennifer sees a real working site, says yes, and customers can subscribe almost immediately — with minimal cost and zero risk to the existing Wix site.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-label">Phase 2 — Build the Relationship</div>
+        <div class="phase-title">Once revenue is flowing, rebuild the full site.</div>
+        <div class="phase-body">Jennifer has proof it works. You have a track record with her business. A monthly retainer makes sense for both sides — and Option D becomes an easy conversation.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 9 — NEXT STEPS -->
+  <div class="slide" id="s9">
+    <div class="eyebrow">Next Steps</div>
+    <div class="slide-title">What happens after today</div>
+    <div class="rule"></div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Choose an option</div>
+          <div class="step-desc">Pick the path that fits where The Rooted Table is today.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Confirm product details</div>
+          <div class="step-desc">Finalize the bean names, prices, and any seasonal or limited roasts.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Set up payment processing</div>
+          <div class="step-desc">Connect Stripe (or Square) so subscriptions can actually bill customers.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Go live</div>
+          <div class="step-desc">Launch with the existing audience — 11K followers is a real head start.</div>
+        </div>
+      </div>
+    </div>
+    <div class="closing-quote">"From our table to yours." — The Rooted Table Café, Fort Payne, Alabama</div>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- CONTROLS -->
+<div class="controls">
+  <button class="btn" id="prev" onclick="go(-1)" disabled>← Prev</button>
+  <div class="dots" id="dots"></div>
+  <button class="btn" id="next" onclick="go(1)">Next →</button>
+</div>
+<div class="counter" id="counter">1 / 9</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsEl = document.getElementById('dots');
+  const total = slides.length;
+  let cur = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[cur].classList.remove('active');
+    dotsEl.children[cur].classList.remove('active');
+    cur = n;
+    slides[cur].classList.add('active');
+    dotsEl.children[cur].classList.add('active');
+    document.getElementById('prev').disabled = cur === 0;
+    document.getElementById('next').disabled = cur === total - 1;
+    document.getElementById('counter').textContent = (cur + 1) + ' / ' + total;
+  }
+
+  function go(dir) { goTo(Math.max(0, Math.min(total - 1, cur + dir))); }
+
+  // Keyboard nav
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(-1);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Rooted Table — Coffee Subscription</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #1a1008;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+    padding: 2rem;
+  }
+
+  .wordmark {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: #C4956A;
+    letter-spacing: .1em;
+    margin-bottom: .4rem;
+    text-align: center;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: #FAF6EF;
+    text-align: center;
+    line-height: 1.15;
+    margin-bottom: .6rem;
+  }
+
+  .sub {
+    color: #9a8a78;
+    font-size: .9rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    letter-spacing: .03em;
+  }
+
+  .cards {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 760px;
+    width: 100%;
+  }
+
+  .card {
+    background: #2a1c10;
+    border: 1px solid #3a2a1a;
+    border-radius: 16px;
+    padding: 2.2rem 2rem;
+    flex: 1;
+    min-width: 280px;
+    max-width: 340px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .6rem;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+    cursor: pointer;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: #C4956A;
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+  }
+
+  .card-icon {
+    font-size: 2.2rem;
+    margin-bottom: .4rem;
+  }
+
+  .card-label {
+    font-size: .62rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #C4956A;
+    font-weight: 600;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #FAF6EF;
+    line-height: 1.2;
+  }
+
+  .card-desc {
+    font-size: .82rem;
+    color: #9a8a78;
+    line-height: 1.6;
+    margin-top: .2rem;
+  }
+
+  .card-cta {
+    margin-top: .8rem;
+    font-size: .8rem;
+    font-weight: 600;
+    color: #C4956A;
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+
+  .card-cta::after { content: '→'; }
+
+  footer {
+    margin-top: 3.5rem;
+    font-size: .72rem;
+    color: #4a3a2a;
+    text-align: center;
+    letter-spacing: .06em;
+  }
+</style>
+</head>
+<body>
+
+  <div class="wordmark">THE ROOTED TABLE CAFÉ</div>
+  <h1>Coffee Subscription<br>Preview</h1>
+  <p class="sub">Fort Payne, Alabama &nbsp;·&nbsp; Prepared by Johnny Bercegeay &nbsp;·&nbsp; 2026</p>
+
+  <div class="cards">
+
+    <a class="card" href="rooted-table-demo.html">
+      <div class="card-icon">☕</div>
+      <div class="card-label">Live Demo</div>
+      <div class="card-title">Subscription<br>Website</div>
+      <div class="card-desc">See the full working subscription experience — browse roasts, pick a plan, and check out exactly how customers would sign up.</div>
+      <div class="card-cta">Open Demo</div>
+    </a>
+
+    <a class="card" href="proposal.html">
+      <div class="card-icon">📋</div>
+      <div class="card-label">Proposal</div>
+      <div class="card-title">Subscription<br>Proposal Deck</div>
+      <div class="card-desc">9-slide deck covering the opportunity, four launch paths (A–D), a clear recommendation, and next steps.</div>
+      <div class="card-cta">View Slides</div>
+    </a>
+
+  </div>
+
+  <footer>The Rooted Table Café &nbsp;·&nbsp; rootedtablecafe.com &nbsp;·&nbsp; Fort Payne, AL</footer>
+
+</body>
+</html>
